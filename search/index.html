@@ -282,6 +282,8 @@
 
 <script>
 const STRINGS = {
+fi:{"stepLabel":"Vaihe 2/3","h1":"Mitä haluat käyttää?","lead":"Vertaa nykyistä sähkön hintaa myöhempiin saatavilla oleviin ajankohtiin.","yourMarket":"🌍 Oma markkina","changeCountry":"Vaihda maa","zoneLabel":"Hinta-alue","zoneHint":"Joissakin maissa on useita hinta-alueita.","deviceLabel":"Valitse laite","device_ev":"🚗 Lataa sähköauto","device_dishwasher":"🍽️ Astianpesukone","device_washer":"👕 Pyykinpesukone","device_dryer":"🌪️ Kuivausrumpu","device_water_heater":"🚿 Lämmitä vettä","device_heat_pump":"🏠 Lämpöpumppu","device_custom":"⚙️ Oma kulutus","kwhLabel":"Energia (kWh)","durationLabel":"Voi odottaa enintään","hint_ev":"Esimerkki 40 kWh. Muuta tarvittaessa.","hint_dishwasher":"Esimerkki 1–1,5 kWh.","hint_washer":"Esimerkki 0,5–1,5 kWh.","hint_dryer":"Esimerkki 2–4 kWh.","hint_water_heater":"Syötä varaajan todellinen energiantarve, jos tiedät sen.","hint_heat_pump":"Kulutus vaihtelee. Muuta arviota tarvittaessa.","hint_custom":"Syötä kWh tai laske teho × käyttöaika.","powerLabel":"Teho (kW)","runtimeLabel":"Käyttöaika (h)","customHint":"Käytä keskimääräistä tehoa, jos laite ei käy täydellä teholla koko aikaa.","checkBtn":"Etsi edulliset ajankohdat →","ad":"Mainos","note":"Markkinahinta ei ole lopullinen sähkölaskun hinta.","sourceLine":"Sähkömarkkinadata: <a href=\"https://elecz.com/fi/\">Elecz</a>.","duration_2":"2 tuntia","duration_4":"4 tuntia","duration_6":"6 tuntia","duration_8":"8 tuntia","duration_12":"12 tuntia","duration_24":"24 tuntia","market_finland":"Suomi","market_sweden":"Ruotsi","market_australia":"Australia"},
+sv:{"stepLabel":"Steg 2 av 3","h1":"Vad vill du använda?","lead":"Jämför aktuellt elpris med tillgängliga tider framåt.","yourMarket":"🌍 Din marknad","changeCountry":"Byt land","zoneLabel":"Elområde","zoneHint":"Vissa länder har flera elområden.","deviceLabel":"Välj apparat","device_ev":"🚗 Ladda elbil","device_dishwasher":"🍽️ Diskmaskin","device_washer":"👕 Tvättmaskin","device_dryer":"🌪️ Torktumlare","device_water_heater":"🚿 Värma vatten","device_heat_pump":"🏠 Värmepump","device_custom":"⚙️ Egen förbrukning","kwhLabel":"Energi (kWh)","durationLabel":"Kan vänta högst","hint_ev":"Exempel 40 kWh. Ändra vid behov.","hint_dishwasher":"Exempel 1–1,5 kWh.","hint_washer":"Exempel 0,5–1,5 kWh.","hint_dryer":"Exempel 2–4 kWh.","hint_water_heater":"Ange varmvattenberedarens verkliga energibehov om du vet det.","hint_heat_pump":"Förbrukningen varierar. Ändra vid behov.","hint_custom":"Ange kWh eller effekt × körtid.","powerLabel":"Effekt (kW)","runtimeLabel":"Körtid (timmar)","customHint":"Använd medeleffekt om apparaten inte går på full effekt hela tiden.","checkBtn":"Hitta billiga tider →","ad":"Annons","note":"Marknadspriset är inte hela din elräkning.","sourceLine":"Data från <a href=\"https://elecz.com/\">Elecz</a>.","duration_2":"2 timmar","duration_4":"4 timmar","duration_6":"6 timmar","duration_8":"8 timmar","duration_12":"12 timmar","duration_24":"24 timmar","market_finland":"Finland","market_sweden":"Sverige","market_australia":"Australien"},
   en: {
     stepLabel: "Step 2 of 3",
     h1: "What do you want to run?",
@@ -321,7 +323,7 @@ const STRINGS = {
     market_greece: "Greece", market_italy: "Italy", market_japan: "Japan", market_spain: "Spain", market_new_york: "New York",
     market_germany: "Germany", market_france: "France", market_netherlands: "Netherlands",
     market_belgium: "Belgium", market_austria: "Austria", market_finland: "Finland",
-    market_texas: "Texas", market_ontario: "Ontario",
+    market_texas: "Texas", market_ontario: "Ontario", market_sweden: "Sweden", market_australia: "Australia",
   },
   pl: {
     stepLabel: "Krok 2 z 3",
@@ -708,6 +710,7 @@ const ZONE_NAMES_JA = {
 };
 
 function marketName(code, fallback){
+  if(lang==="fi" && code==="FI") return "Suomi"; if(lang==="sv" && code==="SE") return "Sverige";
   if (lang === "pl") return MARKET_NAMES_PL[code] || fallback;
   if (lang === "el") return MARKET_NAMES_EL[code] || fallback;
   if (lang === "it") return MARKET_NAMES_IT[code] || fallback;
@@ -717,6 +720,7 @@ function marketName(code, fallback){
 }
 
 function zoneName(value, fallback){
+  if(lang==="fi" && value==="FI") return "Suomi"; if(lang==="sv" && /^SE[1-4]$/.test(value)) return value;
   if (lang === "pl" && value === "PL") return "Polska";
   if (lang === "el") return ZONE_NAMES_EL[value] || fallback;
   if (lang === "it") return ZONE_NAMES_IT[value] || fallback;
@@ -739,7 +743,7 @@ let savedCountry = null;
 try { savedCountry = localStorage.getItem("cheapesthours-country"); } catch {}
 const countryCode = qs.get("country") || savedCountry || "FI";
 const lang = qs.get("lang") ||
-  (countryCode === "PL" ? "pl" :
+  (countryCode === "FI" ? "fi" : countryCode === "SE" ? "sv" : countryCode === "PL" ? "pl" :
    countryCode === "GR" ? "el" :
    countryCode === "IT" ? "it" :
    countryCode === "JP" ? "ja" :
@@ -879,6 +883,8 @@ const FEATURED = [
   { slug: "belgium", key: "market_belgium" },
   { slug: "austria", key: "market_austria" },
   { slug: "finland", key: "market_finland" },
+  { slug: "sweden", key: "market_sweden" },
+  { slug: "australia", key: "market_australia" },
   { slug: "poland", key: "market_poland" },
   { slug: "italy", key: "market_italy" },
   { slug: "spain", key: "market_spain" },
