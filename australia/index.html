@@ -4,7 +4,7 @@
  function escapeHTML(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
  function apiDate(iso){return new Date(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?$/.test(iso||'')?iso+'Z':iso);}
  function hour(iso){const d=apiDate(iso);return iso&&Number.isFinite(d.getTime())?d.toLocaleString(CFG.locale,{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit',timeZone:CFG.tz,hour12:false}):L[32];}
- function unitLabel(unit,currency){if(CFG.country==='FI'&&unit==='c/kWh'&&currency==='EUR')return 'snt/kWh';if(unit==='c/kWh'&&(currency==='USD'||currency==='CAD'))return currency+' cents/kWh';return unit||((currency||'')+'/kWh');}
+ function unitLabel(unit,currency){if(currency==='AUD'&&unit==='c/kWh')return 'AUD c/kWh';if(CFG.country==='FI'&&unit==='c/kWh'&&currency==='EUR')return 'snt/kWh';if(unit==='c/kWh'&&(currency==='USD'||currency==='CAD'))return currency+' cents/kWh';return unit||((currency||'')+'/kWh');}
  function fmt(value,unit,currency){if(value==null||!Number.isFinite(Number(value)))return '—';return number.format(Number(value))+' '+unitLabel(unit,currency);}
  async function getJSON(url){const response=await fetch(url);if(!response.ok)throw Error('HTTP '+response.status);return response.json();}
  function searchURL(zone){const p=new URLSearchParams({country:CFG.country,zone,lang:CFG.searchLang});return '/search/?'+p.toString();}
