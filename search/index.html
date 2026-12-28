@@ -827,7 +827,9 @@ if (lang === "de") {
   document.getElementById("power").placeholder = "z. B. 15";
   document.getElementById("runtime").placeholder = "z. B. 4";
   document.getElementById("seoLinks").setAttribute("aria-label", "Ausgewählte Strommärkte");
-  document.querySelector('main a[href="/privacy/"]').textContent = "Datenschutzerklärung (Englisch)";
+  const privacyLink = document.querySelector('main a[href="/privacy/"]');
+  privacyLink.href = "/privacy/de/";
+  privacyLink.textContent = "Datenschutzerklärung";
   document.querySelector('main a[href="/contact/"]').textContent = "Kontakt";
 }
 

@@ -1032,7 +1032,9 @@ document.documentElement.lang = lang;
 if (lang === "de") {
   document.title = "Ihre günstigsten Stromzeiten — CheapestHours";
   document.getElementById("seoLinks").setAttribute("aria-label", "Ausgewählte Strommärkte");
-  document.querySelector('main a[href="/privacy/"]').textContent = "Datenschutzerklärung (Englisch)";
+  const privacyLink = document.querySelector('main a[href="/privacy/"]');
+  privacyLink.href = "/privacy/de/";
+  privacyLink.textContent = "Datenschutzerklärung";
   document.querySelector('main a[href="/contact/"]').textContent = "Kontakt";
 }
 
