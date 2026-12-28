@@ -354,6 +354,92 @@
 const STRINGS = {
 fi:{"stepLabel":"Vaihe 3/3","h1":"Edulliset käyttöajat","loading":"Etsitään saatavilla olevaa jaksoa…","ad":"Mainos","worldTitle":"Vertaa muihin markkinoihin","worldSub":"Sama energiankulutus eri sähkömarkkinoilla.","checkAnother":"🌍 Vertaa toista maata","irelandLink":"🇮🇪 Irlannin sähkön hinta","note":"Vertailu koskee markkinahintaa. Veroja, siirtoa, marginaalia ja sopimusehtoja ei ole mukana.","seeMoreDetails":"Katso lisätiedot","bestVerifiedWindow":"Paras varmistettu jakso","marketPriceComponent":"markkinahinnan osuus","priceRightNow":"Hinta nyt","load":"Laite","energy":"Energia","searchWindow":"Hakuikkuna","possibleSaving":"Mahdollinen säästö","fine":"Vain markkinahinta, ei lopullinen sähkölasku.","verdict_run":"🟢 KÄYTÄ NYT","verdict_mid":"🟠 ODOTA JOS SOPII","verdict_wait":"🔴 ODOTA","verdict_regulated":"⚪ VAIN NYKYINEN HINTA","verdict_no_forecast":"⚪ VAIN NYKYINEN HINTA","verdict_unverified":"⚪ VAIN NYKYINEN HINTA","explain_regulated":"Säännelty hinta ei anna vertailukelpoista tulevaa markkinasignaalia.","explain_no_forecast":"Nykyinen hinta on saatavilla, mutta tulevia hintoja ei voida vertailla.","explain_unverified":"Pyydettyä yhtenäistä käyttöjaksoa ei voitu varmistaa.","device_ev":"auton lataus","device_dishwasher":"astianpesu","device_washer":"pyykinpesu","device_dryer":"kuivaus","device_water_heater":"veden lämmitys","device_heat_pump":"lämpöpumpun käyttö","device_custom":"oma kulutus","yourKwh":(kwh)=>`Energia: ${kwh} kWh`,"error":(msg)=>`Tulosta ei voitu laskea (${msg}).`,"explain_zero":(device)=>`Markkinahinta on nyt nolla tai negatiivinen.`,"explain_run_small":(money,device)=>`Mahdollinen säästö odottamalla on noin ${money}.`,"explain_run_best":(device)=>`Nykyinen hinta on vähintään yhtä edullinen kuin varmistettu vertailujakso.`,"explain_mid":(money,pct)=>`Markkinahinnan osuus voisi pienentyä noin ${money} (${pct} %).`,"explain_wait":(money,pct)=>`Markkinahinnan osuus voisi pienentyä noin ${money} (${pct} %).`,"fb_dishwasher":(dest)=>`Vertaa hintaa: ${dest}`,"fb_washer":(dest)=>`Vertaa hintaa: ${dest}`,"fb_dryer":(dest)=>`Vertaa hintaa: ${dest}`,"fb_ev":(dest)=>`Vertaa hintaa: ${dest}`,"live_negative_headline":(dest)=>`Vertaa hintaa: ${dest}`,"live_cheaper_dishwasher":(dest)=>`Vertaa hintaa: ${dest}`,"live_cheaper_washer":(dest)=>`Vertaa hintaa: ${dest}`,"live_cheaper_dryer":(dest)=>`Vertaa hintaa: ${dest}`,"live_cheaper_ev":(dest)=>`Vertaa hintaa: ${dest}`,"live_cheaper_other":(dest)=>`Vertaa hintaa: ${dest}`,"live_expensive_dishwasher":(dest)=>`Vertaa hintaa: ${dest}`,"live_expensive_washer":(dest)=>`Vertaa hintaa: ${dest}`,"live_expensive_dryer":(dest)=>`Vertaa hintaa: ${dest}`,"live_expensive_ev":(dest)=>`Vertaa hintaa: ${dest}`,"live_expensive_other":(dest)=>`Vertaa hintaa: ${dest}`,"fb_other":(dest,device)=>`Vertaa markkinahintaa: ${dest}`,"live_compare_headline":(dest,device)=>`Vertaa markkinahintaa: ${dest}`,"fb_sub":(kwh,dest)=>`Sama ${kwh} kWh markkinalla ${dest}.`,"live_negative_sub":(kwh,dest)=>`Sama ${kwh} kWh markkinalla ${dest}.`,"live_cheaper_sub_pct":(kwh,cost,extra)=>`Nykyisellä markkinahinnalla ${kwh} kWh maksaisi noin ${cost}.`,"live_cheaper_sub":(kwh,cost,extra)=>`Nykyisellä markkinahinnalla ${kwh} kWh maksaisi noin ${cost}.`,"live_expensive_sub_mult":(kwh,cost,extra)=>`Nykyisellä markkinahinnalla ${kwh} kWh maksaisi noin ${cost}.`,"live_expensive_sub":(kwh,cost,extra)=>`Nykyisellä markkinahinnalla ${kwh} kWh maksaisi noin ${cost}.`,"live_compare_sub":"Vertaa samaa energiankulutusta.","market_finland":"Suomi","market_sweden":"Ruotsi","market_australia":"Australia"},
 sv:{"stepLabel":"Steg 3 av 3","h1":"Billigare tider","loading":"Letar efter ett tillgängligt fönster…","ad":"Annons","worldTitle":"Jämför andra marknader","worldSub":"Samma energi på olika elmarknader.","checkAnother":"🌍 Jämför annat land","irelandLink":"🇮🇪 Elpriset på Irland","note":"Jämförelsen gäller marknadspriset. Skatter, nätavgifter, påslag och avtalsvillkor ingår inte.","seeMoreDetails":"Visa detaljer","bestVerifiedWindow":"Bästa verifierade fönster","marketPriceComponent":"marknadsprisdelen","priceRightNow":"Pris just nu","load":"Apparat","energy":"Energi","searchWindow":"Sökfönster","possibleSaving":"Möjlig besparing","fine":"Endast marknadspris, inte slutlig elräkning.","verdict_run":"🟢 ANVÄND NU","verdict_mid":"🟠 VÄNTA OM DET PASSAR","verdict_wait":"🔴 VÄNTA","verdict_regulated":"⚪ ENDAST AKTUELLT PRIS","verdict_no_forecast":"⚪ ENDAST AKTUELLT PRIS","verdict_unverified":"⚪ ENDAST AKTUELLT PRIS","explain_regulated":"Reglerat pris ger ingen jämförbar framåtsignal.","explain_no_forecast":"Aktuellt pris finns, men framtida priser kan inte jämföras.","explain_unverified":"Det önskade sammanhängande fönstret kunde inte verifieras.","device_ev":"elbilsladdning","device_dishwasher":"disk","device_washer":"tvätt","device_dryer":"torkning","device_water_heater":"vattenvärmning","device_heat_pump":"värmepump","device_custom":"egen förbrukning","yourKwh":(kwh)=>`Din energi: ${kwh} kWh`,"error":(msg)=>`Resultatet kunde inte beräknas (${msg}).`,"explain_zero":(device)=>`Marknadspriset är nu noll eller negativt.`,"explain_run_small":(money,device)=>`Möjlig besparing genom att vänta är cirka ${money}.`,"explain_run_best":(device)=>`Aktuellt pris är minst lika lågt som det verifierade fönstret.`,"explain_mid":(money,pct)=>`Marknadsprisdelen kan minska cirka ${money} (${pct} %).`,"explain_wait":(money,pct)=>`Marknadsprisdelen kan minska cirka ${money} (${pct} %).`,"fb_dishwasher":(dest)=>`Jämför priset: ${dest}`,"fb_washer":(dest)=>`Jämför priset: ${dest}`,"fb_dryer":(dest)=>`Jämför priset: ${dest}`,"fb_ev":(dest)=>`Jämför priset: ${dest}`,"live_negative_headline":(dest)=>`Jämför priset: ${dest}`,"live_cheaper_dishwasher":(dest)=>`Jämför priset: ${dest}`,"live_cheaper_washer":(dest)=>`Jämför priset: ${dest}`,"live_cheaper_dryer":(dest)=>`Jämför priset: ${dest}`,"live_cheaper_ev":(dest)=>`Jämför priset: ${dest}`,"live_cheaper_other":(dest)=>`Jämför priset: ${dest}`,"live_expensive_dishwasher":(dest)=>`Jämför priset: ${dest}`,"live_expensive_washer":(dest)=>`Jämför priset: ${dest}`,"live_expensive_dryer":(dest)=>`Jämför priset: ${dest}`,"live_expensive_ev":(dest)=>`Jämför priset: ${dest}`,"live_expensive_other":(dest)=>`Jämför priset: ${dest}`,"fb_other":(dest,device)=>`Jämför marknadspriset: ${dest}`,"live_compare_headline":(dest,device)=>`Jämför marknadspriset: ${dest}`,"fb_sub":(kwh,dest)=>`Samma ${kwh} kWh i ${dest}.`,"live_negative_sub":(kwh,dest)=>`Samma ${kwh} kWh i ${dest}.`,"live_cheaper_sub_pct":(kwh,cost,extra)=>`Med aktuellt marknadspris kostar ${kwh} kWh cirka ${cost}.`,"live_cheaper_sub":(kwh,cost,extra)=>`Med aktuellt marknadspris kostar ${kwh} kWh cirka ${cost}.`,"live_expensive_sub_mult":(kwh,cost,extra)=>`Med aktuellt marknadspris kostar ${kwh} kWh cirka ${cost}.`,"live_expensive_sub":(kwh,cost,extra)=>`Med aktuellt marknadspris kostar ${kwh} kWh cirka ${cost}.`,"live_compare_sub":"Jämför samma energiförbrukning.","market_finland":"Finland","market_sweden":"Sverige","market_australia":"Australien"},
+  de: {
+    stepLabel: "Schritt 3 von 3",
+    h1: "Ihre günstigsten Stromzeiten",
+    loading: "Das beste verfügbare Zeitfenster wird gesucht…",
+    ad: "Anzeige",
+    worldTitle: "Ein Blick auf andere Strommärkte",
+    worldSub: "Derselbe Stromverbrauch kann auf einem anderen Markt ganz anders aussehen.",
+    checkAnother: "🌍 Anderes Land vergleichen",
+    irelandLink: "🇮🇪 Günstigste Stromzeiten in Irland",
+    note: "CheapestHours vergleicht Großhandelspreise für Strom. Ihre tatsächliche Stromrechnung kann Steuern, Netzentgelte, Lieferantenaufschläge und vertragliche Preisbestandteile enthalten.",
+    seeMoreDetails: "Weitere Details anzeigen",
+    bestVerifiedWindow: "Bestes bestätigtes Zeitfenster",
+    marketPriceComponent: "Marktpreisanteil",
+    priceRightNow: "Aktueller Preis",
+    load: "Verbraucher",
+    energy: "Energiebedarf",
+    searchWindow: "Suchzeitraum",
+    possibleSaving: "Mögliche Ersparnis",
+    fine: "Nur Großhandelspreis. Steuern, Netzentgelte, Lieferantenaufschläge und Ihr Stromvertrag sind nicht berücksichtigt.",
+    verdict_run: "🟢 JETZT NUTZEN",
+    verdict_mid: "🟠 WARTEN, WENN MÖGLICH",
+    verdict_wait: "🔴 WARTEN",
+    verdict_regulated: "⚪ NUR AKTUELLER PREIS",
+    verdict_no_forecast: "⚪ NUR AKTUELLER PREIS",
+    verdict_unverified: "⚪ NUR AKTUELLER PREIS",
+    explain_regulated: "Der angezeigte Preis ist ein regulierter Tarif. Ohne vergleichbare zukünftige Marktpreise lässt sich keine Empfehlung zum Warten oder sofortigen Verbrauch ableiten.",
+    explain_no_forecast: "Der aktuelle Großhandelspreis ist verfügbar, aber für diesen Markt liegt derzeit keine nutzbare Prognose günstiger Zeiten vor.",
+    explain_unverified: "Zukünftige Preisdaten liegen vor, aber ein passendes zusammenhängendes Zeitfenster konnte nicht bestätigt werden. Daher wird nur der aktuelle Preis angezeigt.",
+    device_ev: "E-Auto-Ladevorgang",
+    device_dishwasher: "Geschirrspülen",
+    device_washer: "Wäschewaschen",
+    device_dryer: "Wäschetrocknen",
+    device_water_heater: "Warmwasserbereitung",
+    device_heat_pump: "Wärmepumpenbetrieb",
+    device_custom: "eigener Stromverbrauch",
+    live_compare_sub: "Gleiche {kwh} kWh, anderer Strommarkt. Sehen Sie, wie sich der aktuelle Großhandelspreis auf das Ergebnis auswirkt →",
+    market_ireland: "Irland",
+    market_california: "Kalifornien",
+    market_uk: "Vereinigtes Königreich",
+    market_poland: "Polen",
+    market_greece: "Griechenland",
+    market_italy: "Italien",
+    market_japan: "Japan",
+    market_spain: "Spanien",
+    market_new_york: "New York",
+    market_germany: "Deutschland",
+    market_france: "Frankreich",
+    market_netherlands: "Niederlande",
+    market_belgium: "Belgien",
+    market_austria: "Österreich",
+    market_finland: "Finnland",
+    market_texas: "Texas",
+    market_ontario: "Ontario",
+    market_sweden: "Schweden",
+    market_australia: "Australien",
+    yourKwh: (kwh) => `Ihre ${kwh} kWh`,
+    error: (msg) => `Das Ergebnis konnte derzeit nicht berechnet werden${/^HTTP \d+$/.test(msg) ? " (" + msg + ")" : ""}.`,
+    explain_zero: (device) => `Der Großhandelspreis liegt gerade bei null oder darunter – eine besonders günstige Zeit für diesen Verbrauch.`,
+    explain_run_small: (money, device) => `Ein späterer Zeitraum ist günstiger, aber der Unterschied beim Marktpreis beträgt nur etwa ${money}.`,
+    explain_run_best: (device) => `Der aktuelle Preis ist bereits mindestens so günstig wie das beste vergleichbare Zeitfenster.`,
+    explain_mid: (money, pct) => `Durch Warten könnte der Marktpreisanteil um etwa ${money} (${pct} %) sinken.`,
+    explain_wait: (money, pct) => `Ein späteres Zeitfenster könnte den Marktpreisanteil um etwa ${money} (${pct} %) senken.`,
+    fb_dishwasher: (dest) => `Was würde derselbe Spülgang in ${dest} kosten?`,
+    fb_washer: (dest) => `Was würde dieselbe Wäsche in ${dest} kosten?`,
+    fb_dryer: (dest) => `Was würde derselbe Trockengang in ${dest} kosten?`,
+    fb_ev: (dest) => `Was würde das Laden Ihres E-Autos in ${dest} kosten?`,
+    fb_other: (dest, device) => `Wie teuer wäre derselbe Stromverbrauch in ${dest}?`,
+    fb_sub: (kwh, dest) => `Gleiche ${kwh} kWh, anderer Strommarkt. Zum aktuellen Vergleich für ${dest} →`,
+    live_negative_headline: (dest) => `In ${dest} liegt der Stromgroßhandelspreis gerade unter null.`,
+    live_negative_sub: (kwh, dest) => `Für dieselben ${kwh} kWh gelten dort gerade ungewöhnlich günstige Marktpreise. Zum Vergleich →`,
+    live_cheaper_dishwasher: (dest) => `Geschirrspülen ist in ${dest} gerade günstiger.`,
+    live_cheaper_washer: (dest) => `Wäschewaschen ist in ${dest} gerade günstiger.`,
+    live_cheaper_dryer: (dest) => `Wäschetrocknen ist in ${dest} gerade günstiger.`,
+    live_cheaper_ev: (dest) => `E-Auto-Laden ist in ${dest} gerade günstiger.`,
+    live_cheaper_other: (dest) => `Derselbe Stromverbrauch ist in ${dest} gerade günstiger.`,
+    live_cheaper_sub_pct: (kwh, cost, pct) => `Zum aktuellen Großhandelspreis würden dieselben ${kwh} kWh dort etwa ${cost} kosten – rund ${pct} % weniger als hier. Zum Vergleich →`,
+    live_cheaper_sub: (kwh, cost) => `Zum aktuellen Großhandelspreis würden dieselben ${kwh} kWh dort etwa ${cost} kosten. Zum Vergleich →`,
+    live_expensive_dishwasher: (dest) => `Geschirrspülen ist in ${dest} gerade teurer.`,
+    live_expensive_washer: (dest) => `Wäschewaschen ist in ${dest} gerade teurer.`,
+    live_expensive_dryer: (dest) => `Wäschetrocknen ist in ${dest} gerade teurer.`,
+    live_expensive_ev: (dest) => `E-Auto-Laden ist in ${dest} gerade teurer.`,
+    live_expensive_other: (dest) => `Derselbe Stromverbrauch ist in ${dest} gerade teurer.`,
+    live_expensive_sub_mult: (kwh, cost, mult) => `Dieselben ${kwh} kWh würden dort gerade etwa ${cost} kosten – rund das ${mult}-Fache Ihres aktuellen Marktpreisanteils. Zum Vergleich →`,
+    live_expensive_sub: (kwh, cost, dest) => `Dieselben ${kwh} kWh würden dort gerade etwa ${cost} kosten. Zum Vergleich für ${dest} →`,
+    live_compare_headline: (dest, device) => `Wie teuer wäre derselbe Stromverbrauch in ${dest}?`,
+  },
   en: {
     stepLabel: "Step 3 of 3",
     h1: "Your cheapest hours",
@@ -902,7 +988,8 @@ const lang = qs.get("lang") ||
    country === "GR" ? "el" :
    country === "IT" ? "it" :
    country === "JP" ? "ja" :
-   country === "ES" ? "es" : "en");
+   country === "ES" ? "es" :
+   country === "DE" || country === "AT" ? "de" : "en");
 
 
 const PL_COUNTRY_NAMES = {FI:"Finlandia",SE:"Szwecja",NO:"Norwegia",DK:"Dania",DE:"Niemcy",NL:"Holandia",BE:"Belgia",AT:"Austria",FR:"Francja",PL:"Polska",CZ:"Czechy",HU:"Węgry",ES:"Hiszpania",PT:"Portugalia",IT:"Włochy",GR:"Grecja",EE:"Estonia",LV:"Łotwa",LT:"Litwa",IE:"Irlandia",GB:"Wielka Brytania",CH:"Szwajcaria",HR:"Chorwacja",BG:"Bułgaria",SI:"Słowenia",SK:"Słowacja",RO:"Rumunia",RS:"Serbia",BA:"Bośnia i Hercegowina",ME:"Czarnogóra",MK:"Macedonia Północna",US:"Stany Zjednoczone",CA:"Kanada",MX:"Meksyk",AU:"Australia",NZ:"Nowa Zelandia",JP:"Japonia",KR:"Korea Południowa",ZA:"Republika Południowej Afryki",PH:"Filipiny"};
@@ -917,7 +1004,11 @@ const JA_ZONE_NAMES = {"JP-HKD":"北海道","JP-THK":"東北","JP-TKY":"東京",
 const ES_COUNTRY_NAMES = {FI:"Finlandia",SE:"Suecia",NO:"Noruega",DK:"Dinamarca",DE:"Alemania",NL:"Países Bajos",BE:"Bélgica",AT:"Austria",FR:"Francia",PL:"Polonia",CZ:"Chequia",HU:"Hungría",ES:"España",PT:"Portugal",IT:"Italia",GR:"Grecia",EE:"Estonia",LV:"Letonia",LT:"Lituania",IE:"Irlanda",GB:"Reino Unido",CH:"Suiza",HR:"Croacia",BG:"Bulgaria",SI:"Eslovenia",SK:"Eslovaquia",RO:"Rumanía",RS:"Serbia",BA:"Bosnia y Herzegovina",ME:"Montenegro",MK:"Macedonia del Norte",US:"Estados Unidos",CA:"Canadá",MX:"México",AU:"Australia",NZ:"Nueva Zelanda",JP:"Japón",KR:"Corea del Sur",ZA:"Sudáfrica",PH:"Filipinas"};
 const ES_ZONE_NAMES = {"US-TX-HB_HOUSTON":"Texas","CA-ON":"Ontario"};
 
+const DE_COUNTRY_NAMES = {"FI":"Finnland","SE":"Schweden","NO":"Norwegen","DK":"Dänemark","DE":"Deutschland","NL":"Niederlande","BE":"Belgien","AT":"Österreich","FR":"Frankreich","PL":"Polen","CZ":"Tschechien","HU":"Ungarn","ES":"Spanien","PT":"Portugal","IT":"Italien","GR":"Griechenland","EE":"Estland","LV":"Lettland","LT":"Litauen","IE":"Irland","GB":"Vereinigtes Königreich","CH":"Schweiz","HR":"Kroatien","BG":"Bulgarien","SI":"Slowenien","SK":"Slowakei","RO":"Rumänien","RS":"Serbien","BA":"Bosnien und Herzegowina","ME":"Montenegro","MK":"Nordmazedonien","US":"USA","CA":"Kanada","MX":"Mexiko","AU":"Australien","NZ":"Neuseeland","JP":"Japan","KR":"Südkorea","ZA":"Südafrika","PH":"Philippinen"};
+const DE_ZONE_NAMES = {"SE1":"Schweden SE1","SE2":"Schweden SE2","SE3":"Schweden SE3","SE4":"Schweden SE4","NO1":"Norwegen NO1","NO2":"Norwegen NO2","NO3":"Norwegen NO3","NO4":"Norwegen NO4","NO5":"Norwegen NO5","DK1":"Dänemark DK1","DK2":"Dänemark DK2","IT-NO":"Norditalien","IT-CNO":"Italien Mitte-Nord","IT-CSO":"Italien Mitte-Süd","IT-SO":"Süditalien","IT-SAR":"Sardinien","IT-SIC":"Sizilien","GB":"Vereinigtes Königreich","GB-A":"Region A","GB-B":"Region B","GB-C":"London","GB-D":"Region D","GB-E":"Birmingham","GB-F":"Region F","GB-G":"Manchester","GB-H":"Region H","GB-J":"Region J","GB-K":"Cardiff","GB-L":"Bristol","GB-M":"Region M","GB-N":"Glasgow / Edinburgh","GB-P":"Region P","US-CA-NP15":"Kalifornien NP15","US-CA-SP15":"Kalifornien SP15","US-CA-ZP26":"Kalifornien ZP26","US-TX-HB_NORTH":"Texas · Nord","US-TX-HB_HOUSTON":"Texas · Houston","US-TX-HB_SOUTH":"Texas · Süd","US-TX-HB_WEST":"Texas · West","US-NY-NYC":"New York City","US-NY-WEST":"New York · A / West","US-NY-GENESE":"New York · B / Genesee","US-NY-CENTRL":"New York · C / Mitte","US-NY-NORTH":"New York · D / Nord","US-NY-MHK_VL":"New York · E / Mohawk Valley","US-NY-CAPITL":"New York · F / Hauptstadtregion","US-NY-HUD_VL":"New York · G / Hudson Valley","US-NY-DUNWOD":"New York · I / Dunwoodie","US-NY-LONGIL":"New York · K / Long Island","CA-ON":"Ontario","MX-PUE":"Region Mexiko-Stadt","MX-MEX":"Mexiko-Stadt","AU-SA":"South Australia","AU-TAS":"Tasmanien","NZ-NI":"Neuseeland Nordinsel","NZ-SI":"Neuseeland Südinsel","JP-TKY":"Tokio"};
+
 function localizedCountryName(code, fallback) {
+  if (lang === "de") return DE_COUNTRY_NAMES[code] || fallback;
   if (lang === "pl") return PL_COUNTRY_NAMES[code] || fallback;
   if (lang === "el") return EL_COUNTRY_NAMES[code] || fallback;
   if (lang === "it") return IT_COUNTRY_NAMES[code] || fallback;
@@ -927,6 +1018,7 @@ function localizedCountryName(code, fallback) {
 }
 
 function localizedZoneName(code, fallback) {
+  if (lang === "de") return DE_ZONE_NAMES[code] || DE_COUNTRY_NAMES[code] || fallback;
   if (lang === "en") return EN_ZONE_NAMES[code] || fallback;
   if (lang === "pl") return PL_ZONE_NAMES[code] || PL_COUNTRY_NAMES[countryForZone(code)] || fallback;
   if (lang === "el") return EL_ZONE_NAMES[code] || EL_COUNTRY_NAMES[countryForZone(code)] || fallback;
@@ -937,6 +1029,14 @@ function localizedZoneName(code, fallback) {
 }
 
 document.documentElement.lang = lang;
+if (lang === "de") {
+  document.title = "Ihre günstigsten Stromzeiten — CheapestHours";
+  document.getElementById("seoLinks").setAttribute("aria-label", "Ausgewählte Strommärkte");
+  const privacyLink = document.querySelector('main a[href="/privacy/"]');
+  privacyLink.href = "/privacy/de/";
+  privacyLink.textContent = "Datenschutzerklärung";
+  document.querySelector('main a[href="/contact/"]').textContent = "Kontakt";
+}
 
 function withLang(paramsObj) {
   const p = new URLSearchParams(paramsObj);
@@ -1010,7 +1110,7 @@ function fmtMoney(value,currency) {
 function fmtHour(iso,tz) {
   if (!iso) return "—";
   try {
-    const locale = lang === "fi" ? "fi-FI" : lang === "sv" ? "sv-SE" : lang === "pl" ? "pl-PL" : lang === "el" ? "el-GR" : lang === "it" ? "it-IT" : lang === "ja" ? "ja-JP" : lang === "es" ? "es-ES" : "en-GB";
+    const locale = lang === "fi" ? "fi-FI" : lang === "sv" ? "sv-SE" : lang === "pl" ? "pl-PL" : lang === "el" ? "el-GR" : lang === "it" ? "it-IT" : lang === "ja" ? "ja-JP" : lang === "es" ? "es-ES" : lang === "de" ? "de-DE" : "en-GB";
     // Elecz documents every timestamp as UTC, including offset-free slot strings.
     const stamp = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?$/.test(iso) ? iso + "Z" : iso;
     return new Date(stamp).toLocaleString(locale, { day:"numeric", month:"numeric", hour:"2-digit", minute:"2-digit", timeZone:tz, hour12:false });
@@ -1336,6 +1436,8 @@ if (sourceLinks) {
       ? `Dati aggiornati del mercato elettrico: <a href="https://elecz.com/it/">Elecz</a>. Vuoi confrontare le API dei prezzi dell'elettricità? <a href="https://botcentrum.com/">Vedi BotCentrum</a>.`
     : lang === "ja"
       ? '電力市場のリアルタイムデータ: <a href="https://elecz.com/ja/">Elecz</a>。電力価格APIをお探しですか？ <a href="https://botcentrum.com/">BotCentrumを見る</a>。'
+    : lang === "de"
+      ? 'Aktuelle Strommarktdaten von <a href="https://elecz.com/">Elecz</a>. Vergleichen Sie Strompreis-APIs? <a href="https://botcentrum.com/">Zu BotCentrum</a>.'
     : lang === "es"
       ? 'Datos del mercado eléctrico en directo: <a href="https://elecz.com/es/">Elecz</a>. ¿Buscas APIs de precio de electricidad? <a href="https://botcentrum.com/">Ver BotCentrum</a>.'
     : 'Live electricity market data: <a href="https://elecz.com/">Elecz</a>. Comparing electricity price APIs? <a href="https://botcentrum.com/">See BotCentrum</a>.';
