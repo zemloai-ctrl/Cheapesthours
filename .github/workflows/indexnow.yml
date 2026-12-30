@@ -1,0 +1,30 @@
+name: IndexNow
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      pages:
+        description: 'Pages to send, for example: /fi/ /sv/ (or --all for the whole sitemap)'
+        required: true
+permissions:
+  contents: read
+  checks: read
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Tell search engines which pages changed
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+          AFTER_SHA: ${{ github.event_name == 'push' && github.sha || '' }}
+          GITHUB_TOKEN: ${{ github.token }}
+          PAGES: ${{ inputs.pages }}
+        run: |
+          read -r -a pages <<< "$PAGES"
+          python3 .github/scripts/indexnow.py "${pages[@]}"
