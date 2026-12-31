@@ -1099,7 +1099,10 @@ function fmtUnitPrice(value,unit,currency) {
   if (value == null || !Number.isFinite(Number(value))) return "—";
   const decimals = currency === "JPY" || currency === "KRW" ? 1 : 2;
   const formatted = Number(value).toLocaleString("en-GB", {minimumFractionDigits:decimals, maximumFractionDigits:4});
-  return formatted + " " + (unit || ((currency || "") + "/kWh"));
+  const displayUnit = unit==="c/kWh" && currency
+    ? (currency==="EUR" && lang==="fi" ? "snt/kWh" : currency+" c/kWh")
+    : unit || ((currency || "") + "/kWh");
+  return formatted + " " + displayUnit;
 }
 
 function fmtMoney(value,currency) {
@@ -1295,11 +1298,16 @@ async function buildWorldHook(userSpot,userCostLocal) {
     rates = fx.rates || {};
   } catch (err) { return; }
 
+  function usdRate(currency) {
+    const rate = currency==="USD" ? 1 : rates[currency];
+    return Number.isFinite(rate) && rate>0 ? rate : null;
+  }
+
   function toUsdPerKwh(spot) {
+    if (spot.price==null || !Number.isFinite(Number(spot.price))) return null;
     const major = majorPrice(spot.price,spot.unit);
-    if (spot.currency === "USD") return major;
-    const rate = rates[spot.currency];
-    return rate ? major / rate : null;
+    const rate = usdRate(spot.currency);
+    return rate!=null && Number.isFinite(major) ? major / rate : null;
   }
 
   const userUsdPerKwh = toUsdPerKwh(userSpot);
@@ -1353,7 +1361,7 @@ async function buildWorldHook(userSpot,userCostLocal) {
   if (mode === "cheaper") {
     headline = cheaperKeyMap[device] ? t(lang, cheaperKeyMap[device], destination) : t(lang, "live_cheaper_other", destination);
     const pct = userUsdCost > 0 ? (1 - chosen.usdCost / userUsdCost) * 100 : null;
-    const costStr = "$" + chosen.usdCost.toFixed(2);
+    const costStr = fmtMoney(chosen.usdCost * usdRate(userSpot.currency),userSpot.currency) + " (" + userSpot.currency + ")";
     text = pct != null
       ? t(lang, "live_cheaper_sub_pct", trim(kwh), costStr, Math.max(0,pct).toFixed(0))
       : t(lang, "live_cheaper_sub", trim(kwh), costStr);
@@ -1362,7 +1370,7 @@ async function buildWorldHook(userSpot,userCostLocal) {
   if (mode === "expensive") {
     headline = expensiveKeyMap[device] ? t(lang, expensiveKeyMap[device], destination) : t(lang, "live_expensive_other", destination);
     const multiple = userUsdCost > 0 ? chosen.usdCost / userUsdCost : null;
-    const costStr = "$" + chosen.usdCost.toFixed(2);
+    const costStr = fmtMoney(chosen.usdCost * usdRate(userSpot.currency),userSpot.currency) + " (" + userSpot.currency + ")";
     text = multiple != null
       ? t(lang, "live_expensive_sub_mult", trim(kwh), costStr, multiple.toFixed(1))
       : t(lang, "live_expensive_sub", trim(kwh), costStr, destination);
